@@ -108,37 +108,37 @@ module Minitest
         sig { returns(T::Boolean) }
         def superseded?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:superseded?) && !!coordinator.superseded?
+          !!(coordinator.respond_to?(:superseded?) && coordinator.superseded?)
         end
 
         sig { returns(T::Boolean) }
         def registration_rejected?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:registration_rejected?) && !!coordinator.registration_rejected?
+          !!(coordinator.respond_to?(:registration_rejected?) && coordinator.registration_rejected?)
         end
 
         sig { returns(T::Boolean) }
         def truncation_state_invalid?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:truncation_state_invalid?) && !!coordinator.truncation_state_invalid?
+          !!(coordinator.respond_to?(:truncation_state_invalid?) && coordinator.truncation_state_invalid?)
         end
 
         sig { returns(T::Boolean) }
         def retry_refused_due_to_truncation?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:retry_refused_due_to_truncation?) && !!coordinator.retry_refused_due_to_truncation?
+          !!(coordinator.respond_to?(:retry_refused_due_to_truncation?) && coordinator.retry_refused_due_to_truncation?)
         end
 
         sig { returns(T::Boolean) }
         def current_attempt_truncated?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:current_attempt_truncated?) && !!coordinator.current_attempt_truncated?
+          !!(coordinator.respond_to?(:current_attempt_truncated?) && coordinator.current_attempt_truncated?)
         end
 
         sig { returns(T::Boolean) }
         def coordinator_stalled?
           coordinator = T.unsafe(configuration.coordinator)
-          coordinator.respond_to?(:stalled?) && !!coordinator.stalled?
+          !!(coordinator.respond_to?(:stalled?) && coordinator.stalled?)
         end
 
         sig { returns(ResultAggregate) }

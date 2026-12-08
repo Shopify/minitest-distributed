@@ -2108,7 +2108,7 @@ module Minitest
           return false unless redis.type(truncated_key) == "string"
           return false unless redis.type(truncated_generation_key) == "string"
 
-          redis.get(truncated_key) == "1" && redis.get(truncated_generation_key) == attempt_generation
+          !!(redis.get(truncated_key) == "1" && redis.get(truncated_generation_key) == attempt_generation)
         end
 
         sig { params(diagnostic: String).void }
