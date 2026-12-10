@@ -74,13 +74,20 @@ class RedisIntegrationTest < IntegrationTest
     config.coordinator.combined_results
   end
 
+  # Workers of one run finish at slightly different times: a follower can notice that the run is
+  # complete a few hundred milliseconds after the worker that completed it. A worker that registers
+  # after the completion grace treats the finished run as a previous attempt and starts a retry
+  # attempt, which supersedes the workers still reporting on the first one. The 0.1s grace used for
+  # single workers is shorter than that spread on slow CI runners, so multi-worker runs get a longer one.
+  MULTI_WORKER_COMPLETION_GRACE = "3"
+
   def spawn_redis_workers(test_file:, run_id:, count:, timeout: 10, arguments: {}, env: {})
     count.times.map do |index|
       spawn_redis_worker(
         test_file: test_file,
         run_id: run_id,
         timeout: timeout,
-        arguments: arguments,
+        arguments: { "--completion-grace" => MULTI_WORKER_COMPLETION_GRACE }.merge(arguments),
         env: env.merge("WORKER_INDEX" => index.to_s),
       )
     end
